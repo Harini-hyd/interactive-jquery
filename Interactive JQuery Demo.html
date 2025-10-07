@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced jQuery Animation</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 2.5em;
+      color: #fbc531;
+      text-shadow: 1px 1px 4px #000;
+    }
+    .content, ul {
+      margin: 20px auto;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+    p, ul {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      background: #fbc531;
+      color: #1e3c72;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      background: #ffbe76;
+    }
+    .animated-div {
+      margin: 30px auto;
+      width: 100px;
+      height: 100px;
+      background: #fbc531;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.5s;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <h1>Interactive jQuery Demo</h1>
+
+  <div class="content">
+    <p id="paragraph">This is an initial paragraph with some sample content.</p>
+    <ul id="list">
+      <li>Item 1</li>
+      <li>Item 2</li>
+    </ul>
+    <button id="append-content">Append Content</button>
+  </div>
+
+  <div class="animated-div"></div>
+  <button id="animate-div">Animate and Change Color</button>
+
+  <footer>Created with 💛 by jQuery Enthusiast</footer>
+
+  <script>
+    $(document).ready(function () {
+      // Append content to paragraph and list
+      $("#append-content").click(function () {
+        $("#paragraph").append(" Here's some additional text appended dynamically!");
+        $("#list").append("<li>New List Item - Appended</li>");
+      });
+
+      // Animate and change color of the div
+      $("#animate-div").click(function () {
+        $(".animated-div")
+          .animate(
+            { width: "200px", height: "200px", opacity: 0.7 },
+            1000,
+            function () {
+              // Callback to change color after animation
+              $(this).css("background", "#3498db");
+            }
+          )
+          .animate({ opacity: 1 }, 500); // Revert opacity
+      });
+    });
+  </script>
+</body>
+</html>
